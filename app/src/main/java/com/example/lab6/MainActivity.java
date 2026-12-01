@@ -25,7 +25,6 @@ import java.util.ArrayList;
 public class MainActivity extends AppCompatActivity {
     private ListView lv_items;
     private TextView status;
-    private Switch asyncTask;
     private ArrayAdapter listAdapter;
     private ArrayList<String> factsList;
 
@@ -43,7 +42,6 @@ public class MainActivity extends AppCompatActivity {
         });
         this.lv_items = findViewById(R.id.lv_items);
         this.status = findViewById(R.id.status);
-        this.asyncTask = findViewById(R.id.asyncTask);
 
         this.factsList = new ArrayList<>();
         this.listAdapter = new ArrayAdapter<>(getApplicationContext(), android.R.layout.simple_list_item_1, this.factsList);
@@ -51,14 +49,8 @@ public class MainActivity extends AppCompatActivity {
     }
     public void onBtnGetDataClick(View view) {
         this.status.setText(R.string.loading_data);
-        if(this.asyncTask.isChecked()){
-            getDataByAsyncTask();
-            Toast.makeText(this, R.string.msg_using_async_task, Toast.LENGTH_LONG).show();
-        }
-        else{
             getDataByThread();
             Toast.makeText(this, R.string.msg_using_thread, Toast.LENGTH_LONG).show();
-        }
     }
     public void getDataByAsyncTask(){
         new AsyncDataLoader() {
