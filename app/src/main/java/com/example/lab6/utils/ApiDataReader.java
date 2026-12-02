@@ -16,12 +16,9 @@ public class ApiDataReader {
         InputStream apiContentStream = null;
         String result = "";
         try {
-            switch (apiCode) {
-                case RANDOM_FACTS_API_URL:
+            if (RANDOM_FACTS_API_URL.equals(apiCode)) {
                     apiContentStream = downloadUrlContent(RANDOM_FACTS_API_URL);
                     result = JsonParser.getRandomFact(apiContentStream);
-                    break;
-                default:
             }
         } finally {
             if (apiContentStream != null) {

@@ -3,9 +3,7 @@ package com.example.lab6;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
-import android.widget.EditText;
 import android.widget.ListView;
-import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -16,7 +14,6 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.lab6.utils.ApiDataReader;
-import com.example.lab6.utils.AsyncDataLoader;
 import com.example.lab6.utils.Constants;
 
 import java.io.IOException;
@@ -52,16 +49,6 @@ public class MainActivity extends AppCompatActivity {
             getDataByThread();
             Toast.makeText(this, R.string.msg_using_thread, Toast.LENGTH_LONG).show();
     }
-    public void getDataByAsyncTask(){
-        new AsyncDataLoader() {
-            @Override
-            public void onPostExecute(String result) {
-                status.setText(getString(R.string.data_loaded) + result);
-                factsList.add(result);
-                listAdapter.notifyDataSetChanged();
-            }
-        }.execute(Constants.RANDOM_FACTS_API_URL);
-    }
     public void getDataByThread() {
         this.status.setText(R.string.loading_data);
         Runnable getDataAndDisplayRunnable = new Runnable() {
@@ -72,7 +59,7 @@ public class MainActivity extends AppCompatActivity {
                     Runnable updateUIRunnable = new Runnable() {
                         @Override
                         public void run() {
-                            status.setText(getString(R.string.data_loaded) + result);
+                            status.setText(result);
                             factsList.add(result);
                             listAdapter.notifyDataSetChanged();
                         }
